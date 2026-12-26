@@ -1,42 +1,21 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
-import {
-  ALLOWLIST_NOTE,
-  configYaml,
-  isAllowlist,
-} from '../fileModels/config.yml'
 
 export const current = VersionInfo.of({
-  version: '6.5.0:0',
+  version: '6.5.2:0',
   releaseNotes: {
     en_US:
-      'Blossom Server 6.5.0: retention rules are edited in the admin dashboard, which replaces Set Retention Periods. Manage Allowed Pubkeys accepts npub keys, and new actions turn on file listing, customize the landing page and limit the size of files sent for optimization.',
+      'Blossom Server 6.5.2: retention keeps files that are still being read, an upload or mirror that stops sending data is cut off after a minute, and the admin dashboard keeps dismissed reports and by default takes offline the files that only the banned key owns.',
     es_ES:
-      'Blossom Server 6.5.0: las reglas de retención se editan en el panel de administración, que sustituye a "Establecer períodos de retención". "Gestionar pubkeys permitidas" acepta claves npub, y nuevas acciones activan el listado de archivos, personalizan la página de inicio y limitan el tamaño de los archivos enviados para optimizar.',
+      'Blossom Server 6.5.2: la retención conserva los archivos que se siguen leyendo, una subida o copia que deja de enviar datos se corta al cabo de un minuto, y el panel de administración conserva los informes descartados y, de forma predeterminada, retira los archivos que solo posee la clave vetada.',
     de_DE:
-      'Blossom Server 6.5.0: Aufbewahrungsregeln werden im Admin-Dashboard bearbeitet, das „Aufbewahrungsfristen festlegen“ ersetzt. „Zugelassene Pubkeys verwalten“ nimmt npub-Schlüssel an, und neue Aktionen schalten die Dateiliste ein, passen die Startseite an und begrenzen die Größe von Dateien, die zur Optimierung gesendet werden.',
+      'Blossom Server 6.5.2: Die Aufbewahrung behält Dateien, die noch gelesen werden, ein Upload oder Mirror, der keine Daten mehr sendet, wird nach einer Minute abgebrochen, und das Admin-Dashboard behält verworfene Meldungen und nimmt standardmäßig die Dateien offline, die nur dem gesperrten Schlüssel gehören.',
     pl_PL:
-      'Blossom Server 6.5.0: reguły przechowywania edytuje się w panelu administratora, który zastępuje „Ustaw okresy retencji”. „Zarządzaj dozwolonymi kluczami publicznymi” przyjmuje klucze npub, a nowe akcje włączają listę plików, dostosowują stronę główną i ograniczają rozmiar plików wysyłanych do optymalizacji.',
+      'Blossom Server 6.5.2: retencja zachowuje pliki, które są nadal odczytywane, przesyłanie lub kopia lustrzana, która przestaje wysyłać dane, jest przerywana po minucie, a panel administratora zachowuje odrzucone zgłoszenia i domyślnie wyłącza pliki należące wyłącznie do zablokowanego klucza.',
     fr_FR:
-      "Blossom Server 6.5.0 : les règles de conservation se modifient dans le tableau de bord d'administration, qui remplace « Définir les durées de rétention ». « Gérer les pubkeys autorisées » accepte les clés npub, et de nouvelles actions activent la liste des fichiers, personnalisent la page d'accueil et limitent la taille des fichiers envoyés pour optimisation.",
+      "Blossom Server 6.5.2 : la rétention conserve les fichiers encore lus, un téléversement ou un miroir qui cesse d'envoyer des données est interrompu au bout d'une minute, et le tableau de bord d'administration conserve les signalements écartés et, par défaut, met hors ligne les fichiers que seule la clé bannie possède.",
   },
   migrations: {
-    up: async ({ effects }) => {
-      const rules = await configYaml.read((c) => c.storage.rules).once()
-      const last = rules?.at(-1)
-      if (
-        rules &&
-        last?.type === '*' &&
-        last.pubkeys?.length &&
-        !rules.some(isAllowlist)
-      )
-        await configYaml.merge(effects, {
-          storage: {
-            rules: rules.map((r) =>
-              r === last ? { ...r, note: ALLOWLIST_NOTE } : r,
-            ),
-          },
-        })
-    },
+    up: async ({ effects }) => {},
     down: IMPOSSIBLE,
   },
 })
